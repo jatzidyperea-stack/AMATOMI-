@@ -1,0 +1,1519 @@
+
+
+ 
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AMATOMI — Demo 30 días (Ahorro) + Misiones + Logros + Pecunia + Gráfica</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#121a33;
+      --panel2:#0f1730;
+      --text:#e8eeff;
+      --muted:#a9b6e6;
+      --good:#28d17c;
+      --bad:#ff4d6d;
+      --warn:#ffd166;
+      --accent:#6c7cff;
+      --line:rgba(255,255,255,.12);
+      --shadow: 0 12px 28px rgba(0,0,0,.35);
+      --radius:16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 0%, rgba(108,124,255,.22), transparent 60%),
+        radial-gradient(900px 500px at 80% 20%, rgba(40,209,124,.16), transparent 60%),
+        radial-gradient(800px 600px at 40% 100%, rgba(255,209,102,.12), transparent 60%),
+        var(--bg);
+      min-height:100vh;
+    }
+    header{
+      padding:24px 18px 8px;
+      max-width:1120px;
+      margin:0 auto;
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+    .brand{ display:flex; gap:12px; align-items:center; }
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background:linear-gradient(135deg, var(--accent), #45d1ff);
+      box-shadow: var(--shadow);
+      display:grid;place-items:center;
+      font-weight:900;
+      color:#061026;
+    }
+    h1{ margin:0; font-size:18px; letter-spacing:.2px; }
+    .subtitle{ margin:2px 0 0; color:var(--muted); font-size:13px; }
+    .top-actions{ display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+
+    button, .chip{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
+      user-select:none;
+      font-weight:650;
+    }
+    button:hover{ background:rgba(255,255,255,.10); }
+    button:active{ transform: translateY(1px); }
+    button:disabled{ opacity:.55; cursor:not-allowed; }
+    button.primary{
+      background:linear-gradient(135deg, rgba(108,124,255,.95), rgba(69,209,255,.75));
+      border-color:transparent;
+      color:#08112a;
+      box-shadow: 0 10px 22px rgba(108,124,255,.18);
+    }
+    button.danger{
+      background:rgba(255,77,109,.14);
+      border-color: rgba(255,77,109,.35);
+      color: #ffd9e0;
+    }
+
+    main{
+      max-width:1120px;
+      margin:0 auto;
+      padding:12px 18px 28px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+    }
+    @media (max-width: 980px){
+      main{grid-template-columns: 1fr; }
+      header{flex-direction:column;align-items:stretch}
+      .top-actions{justify-content:flex-start}
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(18,26,51,.92), rgba(15,23,48,.92));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:14px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 640px){
+      .grid{grid-template-columns:1fr}
+    }
+    .stat{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      background:rgba(255,255,255,.04);
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
+    }
+    .stat .label{ color:var(--muted); font-size:12px; }
+    .stat .value{
+      font-family:var(--mono);
+      font-weight:800;
+      font-size:14px;
+      text-align:right;
+    }
+    .value.good{color:var(--good)}
+    .value.bad{color:var(--bad)}
+    .value.warn{color:var(--warn)}
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin:0 0 10px;
+    }
+    .section-title h2{ margin:0; font-size:15px; letter-spacing:.2px; }
+    .small{ font-size:12px; color:var(--muted); }
+
+    .row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .row > * { flex: 0 0 auto; }
+
+    input[type="number"], select{
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      color:var(--text);
+      border-radius:12px;
+      padding:10px 10px;
+      outline:none;
+      min-width: 110px;
+    }
+    select{ min-width: 180px; }
+
+    .list{ display:grid; gap:10px; }
+    .item{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      background:rgba(255,255,255,.04);
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+    .item .left{ display:flex; gap:10px; align-items:flex-start; }
+    .badge{
+      font-size:11px;
+      padding:5px 9px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      background:rgba(255,255,255,.05);
+      white-space:nowrap;
+    }
+    .badge.good{border-color:rgba(40,209,124,.35); color:#c9ffe4; background:rgba(40,209,124,.10)}
+    .badge.warn{border-color:rgba(255,209,102,.35); color:#fff1c9; background:rgba(255,209,102,.10)}
+    .badge.bad{border-color:rgba(255,77,109,.35); color:#ffd9e0; background:rgba(255,77,109,.10)}
+    .item h3{ margin:0; font-size:14px; }
+    .item p{ margin:4px 0 0; color:var(--muted); font-size:12px; line-height:1.35; }
+    .item .price{ font-family:var(--mono); font-weight:900; margin-left:8px; }
+
+    .log{
+      height: 250px;
+      overflow:auto;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px;
+      background:rgba(0,0,0,.18);
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.35;
+    }
+    .log b{color:var(--text)}
+    .log .good{color:#c9ffe4}
+    .log .bad{color:#ffd9e0}
+    .log .warn{color:#fff1c9}
+
+    .progress{
+      height: 10px;
+      background: rgba(255,255,255,.08);
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid var(--line);
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--good), #45d1ff);
+      transition: width .35s ease;
+    }
+    .hint{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px dashed rgba(108,124,255,.35);
+      background: rgba(108,124,255,.08);
+      color: #d9e0ff;
+      font-size: 12px;
+      line-height:1.35;
+    }
+    .kbd{
+      font-family:var(--mono);
+      border:1px solid var(--line);
+      padding:2px 6px;
+      border-radius:8px;
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      font-size:12px;
+    }
+
+    /* ===== Extras: Pecunia + Misiones + Logros + Gráfica ===== */
+    .p-box{
+      display:flex; gap:12px; align-items:center;
+      padding:12px; border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+    }
+    .pecunia{
+      width:52px; height:52px; border-radius:18px;
+      display:grid; place-items:center;
+      font-weight:900; color:#201300;
+      background: radial-gradient(circle at 30% 30%, #fff3b0, #ffd166 60%, #ffb703);
+      box-shadow: 0 12px 24px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.25);
+    }
+    .speech{
+      flex:1;
+      padding:10px 12px;
+      border-radius:14px;
+      background: rgba(108,124,255,.08);
+      border:1px dashed rgba(108,124,255,.35);
+      color:#d9e0ff;
+      font-size:12px;
+      line-height:1.35;
+    }
+    .missions, .achievements{
+      display:grid; gap:10px;
+    }
+    .mission, .ach{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      border-radius:14px;
+      padding:10px 12px;
+    }
+    .mission .top, .ach .top{
+      display:flex; justify-content:space-between;
+      gap:10px; align-items:center;
+      margin-bottom:6px;
+    }
+    .mission .name, .ach .name{ font-weight:800; font-size:13px; }
+    .mission .desc, .ach .desc{
+      color: var(--muted);
+      font-size:12px;
+      line-height:1.35;
+      margin:0;
+    }
+    .tag-mini{
+      font-size:11px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      white-space:nowrap;
+    }
+    .tag-mini.ok{ border-color: rgba(40,209,124,.35); color:#c9ffe4; background: rgba(40,209,124,.10); }
+    .tag-mini.todo{ border-color: rgba(255,209,102,.35); color:#fff1c9; background: rgba(255,209,102,.10); }
+    .tag-mini.lock{ border-color: rgba(255,77,109,.35); color:#ffd9e0; background: rgba(255,77,109,.10); }
+
+    .chart-wrap{
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:14px;
+      background: rgba(0,0,0,.14);
+      padding:10px;
+    }
+    canvas{ width:100%; height:180px; display:block; }
+    .legend{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:8px; font-size:12px; color:var(--muted);
+    }
+    .dot{ width:10px; height:10px; border-radius:999px; display:inline-block; margin-right:6px; }
+    .dot.sav{ background: linear-gradient(90deg, var(--good), #45d1ff); }
+    .dot.cash{ background: linear-gradient(90deg, var(--warn), #ff7b00); }
+
+    /* Modal final */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      background:rgba(0,0,0,.55);
+      padding:18px;
+      z-index:999;
+    }
+    .modal.show{ display:grid; }
+    .modal-card{
+      width:min(900px, 100%);
+      background:linear-gradient(180deg, rgba(18,26,51,.98), rgba(15,23,48,.98));
+      border:1px solid var(--line);
+      border-radius:18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.55);
+      padding:16px;
+    }
+    .modal-card h2{ margin:0 0 8px; font-size:18px; }
+    .modal-card p{ margin:6px 0; color:var(--muted); font-size:13px; line-height:1.45; }
+    .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; }
+    @media (max-width:720px){ .two-col{ grid-template-columns:1fr; } }
+    .score{
+      font-family:var(--mono);
+      font-weight:900;
+      font-size:18px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">A$</div>
+      <div>
+        <h1>AMATOMI — Demo educativo (30 días)</h1>
+        <div class="subtitle">Misiones semanales + logros + Pecunia + gráfica. Termina al pasar el día 30.</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="primary" id="btnNextDay">▶ Avanzar día</button>
+      <button id="btnSave">💾 Guardar</button>
+      <button id="btnReset" class="danger">↺ Reiniciar</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Izquierda -->
+    <section class="card">
+      <div class="section-title">
+        <h2>📊 Estado financiero</h2>
+        <div class="small"><b>Consejo:</b> ingreso → ahorro → necesidades → gustos.</div>
+      </div>
+
+      <div class="grid" id="stats"></div>
+
+      <div style="margin-top:14px">
+        <div class="section-title">
+          <h2>🎯 Meta de ahorro</h2>
+          <div class="small">Ganas si llegas a la meta antes o al final del día 30.</div>
+        </div>
+
+        <div class="row" style="margin-bottom:10px">
+          <label class="small">Meta:</label>
+          <input type="number" id="goalInput" min="0" step="50" />
+          <button id="btnSetGoal">Establecer</button>
+          <span class="small">Sugerencia: 1500–3500</span>
+        </div>
+
+        <div class="progress" aria-label="Progreso de meta de ahorro">
+          <div class="bar" id="goalBar"></div>
+        </div>
+        <div class="small" id="goalText" style="margin-top:6px"></div>
+
+        <div class="hint" id="coachHint"></div>
+      </div>
+
+      <div style="margin-top:14px">
+        <div class="section-title">
+          <h2>🧾 Acciones</h2>
+          <div class="small">Toma decisiones: trabaja, ahorra, cubre necesidades, compra con intención.</div>
+        </div>
+
+        <div class="row" style="margin-bottom:10px">
+          <label class="small">Ingreso por día:</label>
+          <select id="jobSelect" aria-label="Selecciona un trabajo">
+            <option value="150">Becario/a — $150/día</option>
+            <option value="220">Cajero/a — $220/día</option>
+            <option value="300" selected>Freelance — $300/día</option>
+            <option value="380">Técnico/a — $380/día</option>
+          </select>
+          <button id="btnWork">💼 Trabajar hoy</button>
+        </div>
+
+        <div class="row" style="margin-bottom:10px">
+          <label class="small">Mover dinero:</label>
+          <input type="number" id="amountMove" min="1" step="10" placeholder="Monto" />
+          <button id="btnDeposit">🏦 Depositar a ahorro</button>
+          <button id="btnWithdraw">💵 Retirar de ahorro</button>
+        </div>
+
+        <div class="row">
+          <label class="small">Gasto diario (necesidades):</label>
+          <button id="btnNeeds">🧺 Pagar necesidades</button>
+          <span class="small">(comida/transporte)</span>
+        </div>
+
+        <div class="hint">
+          <b>Idea educativa:</b> si no cubres necesidades, sube el <b>estrés</b> y aparecen eventos negativos.
+        </div>
+      </div>
+    </section>
+
+    <!-- Derecha -->
+    <aside class="card">
+      <div class="section-title">
+        <h2>🛒 Tienda (compras)</h2>
+        <div class="small">Algunas compras son “inversión” (mejoran ingresos o reducen riesgos).</div>
+      </div>
+
+      <div class="list" id="store"></div>
+
+      <!-- Pecunia -->
+      <div style="margin-top:14px">
+        <div class="section-title">
+          <h2>🪙 Pecunia (tu guía)</h2>
+          <div class="small">Consejos según tu situación</div>
+        </div>
+        <div class="p-box">
+          <div class="pecunia" aria-label="Pecunia">🪙</div>
+          <div class="speech" id="pecuniaSpeech">
+            Hola, soy <b>Pecunia</b>. ¡Ahorra antes de gastar!
+          </div>
+        </div>
+      </div>
+
+      <!-- Misiones -->
+      <div style="margin-top:14px">
+        <div class="section-title">
+          <h2>📅 Misiones semanales</h2>
+          <div class="small" id="weekLabel">Semana 1</div>
+        </div>
+        <div class="missions" id="missions"></div>
+        <div class="hint small">
+          Completar misiones da recompensas (educación/felicidad) y te ayuda a llegar a la meta.
+        </div>
+      </div>
+
+      <!-- Logros -->
+      <div style="margin-top:14px">
+        <div class="section-title">
+          <h2>🏅 Logros</h2>
+          <div class="small">Desbloquea hábitos</div>
+        </div>
+        <div class="achievements" id="achievements"></div>
+      </div>
+
+      <!-- Gráfica -->
+      <div style="margin-top:14px">
+        <div class="section-title">
+          <h2>📈 Gráfica</h2>
+          <div class="small">Ahorro vs Efectivo (por día)</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart" width="900" height="220"></canvas>
+          <div class="legend">
+            <span><span class="dot sav"></span>Ahorro</span>
+            <span><span class="dot cash"></span>Efectivo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registro -->
+      <div style="margin-top:14px">
+        <div class="section-title">
+          <h2>📌 Registro</h2>
+          <div class="small">Tus decisiones se reflejan aquí</div>
+        </div>
+        <div class="log" id="log" role="log" aria-live="polite"></div>
+        <div class="small" style="margin-top:8px">
+          Atajos: <span class="kbd">N</span> avanzar día · <span class="kbd">W</span> trabajar · <span class="kbd">S</span> depositar
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal final -->
+  <div class="modal" id="endModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="section-title">
+        <h2>🏁 Fin del reto: 30 días</h2>
+        <div class="small" id="endBadge"></div>
+      </div>
+
+      <p id="endSummary"></p>
+
+      <div class="two-col">
+        <div class="score"><span>Ahorro final</span><span id="endSavings"></span></div>
+        <div class="score"><span>Efectivo final</span><span id="endCash"></span></div>
+        <div class="score"><span>Gastos necesidades</span><span id="endNeeds"></span></div>
+        <div class="score"><span>Gastos gustos</span><span id="endWants"></span></div>
+        <div class="score"><span>Misiones completadas</span><span id="endMissions"></span></div>
+        <div class="score"><span>Logros desbloqueados</span><span id="endAch"></span></div>
+        <div class="score"><span>Puntos educación</span><span id="endEdu"></span></div>
+        <div class="score"><span>Calificación</span><span id="endGrade"></span></div>
+      </div>
+
+      <div class="hint" id="endCoach"></div>
+
+      <div class="row" style="margin-top:12px; justify-content:flex-end">
+        <button id="btnCloseModal">Cerrar</button>
+        <button class="danger" id="btnRestartFromModal">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**********************
+     * AMATOMI — Demo 30 días (Todo en 1 HTML)
+     * Incluye: tienda, eventos, misiones semanales, logros, Pecunia, gráfica.
+     **********************/
+
+    const $ = (sel) => document.querySelector(sel);
+
+    // Ajuste principal
+    const MAX_DAYS = 30;
+
+    // Tips educativos (rotan)
+    const EDUCATION_TIPS = [
+      "Regla 50/30/20: 50% necesidades, 30% gustos, 20% ahorro (ajústala a tu realidad).",
+      "Fondo de emergencia: en la vida real se recomiendan 3–6 meses de gastos.",
+      "Pagarte a ti primero: aparta ahorro al recibir ingresos, antes de gastar.",
+      "Evita compras impulsivas: espera 24 horas y compara precios.",
+      "Ahorro = hábito + plan, no solo guardar lo que sobra."
+    ];
+
+    // Tienda
+    const STORE_ITEMS = [
+      {
+        id: "budget_app",
+        name: "App de Presupuesto",
+        price: 250,
+        tag: "Hábito",
+        tagClass: "good",
+        desc: "Reduce compras por impulso. +10 educación, -8% impulso.",
+        effect(s){
+          s.perks.budgetApp = true;
+          s.education += 10;
+          s.impulseSpendMultiplier *= 0.92;
+          logGood("Compraste la App de Presupuesto: gastarás menos por impulso.");
+        }
+      },
+      {
+        id: "skill_course",
+        name: "Curso de Habilidad",
+        price: 500,
+        tag: "Ingreso",
+        tagClass: "good",
+        desc: "Aumenta ingresos por trabajo. +15 educación, +12% ingreso.",
+        effect(s){
+          s.perks.skillCourse = true;
+          s.education += 15;
+          s.incomeMultiplier *= 1.12;
+          logGood("Tomaste un Curso: tu ingreso por día aumentó.");
+        }
+      },
+      {
+        id: "insurance",
+        name: "Seguro básico",
+        price: 350,
+        tag: "Protección",
+        tagClass: "warn",
+        desc: "Reduce costo de emergencias. +8 educación, -35% costo negativo.",
+        effect(s){
+          s.perks.insurance = true;
+          s.education += 8;
+          s.riskCostMultiplier *= 0.65;
+          logWarn("Contrataste un Seguro: las emergencias serán menos caras.");
+        }
+      },
+      {
+        id: "coffee",
+        name: "Gusto: Café (1 semana)",
+        price: 180,
+        tag: "Gusto",
+        tagClass: "bad",
+        desc: "+6 felicidad, -6 educación. (Ojo con hábitos caros)",
+        effect(s){
+          s.happiness = clamp(s.happiness + 6, 0, 100);
+          s.education = Math.max(0, s.education - 6);
+          s.spentOnWants += 180;
+          s.weekly.wantsSpentThisWeek += 180;
+          logBad("Compraste un gusto semanal. Vigila tu meta.");
+        }
+      },
+      {
+        id: "gadget",
+        name: "Gusto: Gadget",
+        price: 900,
+        tag: "Gusto",
+        tagClass: "bad",
+        desc: "+12 felicidad, -12 educación, +3 estrés (compra grande).",
+        effect(s){
+          s.happiness = clamp(s.happiness + 12, 0, 100);
+          s.education = Math.max(0, s.education - 12);
+          s.stress = clamp(s.stress + 3, 0, 100);
+          s.spentOnWants += 900;
+          s.weekly.wantsSpentThisWeek += 900;
+          logBad("Compraste un gadget. Si te quedas sin efectivo, habrá problemas.");
+        }
+      }
+    ];
+
+    // Misiones semanales
+    const WEEK_MISSIONS = [
+      {
+        week: 1,
+        missions: [
+          { id:"w1_deposit3", name:"Ahorra 3 veces", desc:"Realiza 3 depósitos al ahorro en la semana.", check:s=>s.weekly.depositsThisWeek>=3, reward:{edu:8, happy:2} },
+          { id:"w1_needs5", name:"Necesidades primero", desc:"Paga necesidades al menos 5 días.", check:s=>s.weekly.needsPaidThisWeek>=5, reward:{edu:6, happy:3} },
+          { id:"w1_save300", name:"Mini fondo", desc:"Aumenta tu ahorro en +$300 esta semana.", check:s=>(s.savings - s.weekly.startSavingsThisWeek)>=300, reward:{edu:8, happy:1} }
+        ]
+      },
+      {
+        week: 2,
+        missions: [
+          { id:"w2_work5", name:"Constancia", desc:"Trabaja al menos 5 días.", check:s=>s.weekly.workedThisWeek>=5, reward:{edu:8, happy:2} },
+          { id:"w2_nowithdraw", name:"No tocar el ahorro", desc:"No retires del ahorro en la semana.", check:s=>s.weekly.withdrewThisWeek===0, reward:{edu:10, happy:1} },
+          { id:"w2_save10pct", name:"Ahorra 10%", desc:"Aumenta ahorro al menos 10% del efectivo inicial de la semana.", check:s=>(s.savings - s.weekly.startSavingsThisWeek) >= Math.floor(s.weekly.startCashThisWeek*0.10), reward:{edu:10, happy:1} }
+        ]
+      },
+      {
+        week: 3,
+        missions: [
+          { id:"w3_wantsCap", name:"Control de gustos", desc:"Gasta máximo $250 en gustos esta semana.", check:s=>s.weekly.wantsSpentThisWeek<=250, reward:{edu:12, happy:2} },
+          { id:"w3_deposit4", name:"Automatiza", desc:"Haz 4 depósitos al ahorro.", check:s=>s.weekly.depositsThisWeek>=4, reward:{edu:10, happy:1} },
+          { id:"w3_stressLow", name:"Calma financiera", desc:"Termina la semana con estrés ≤ 50.", check:s=>s.stress<=50, reward:{edu:8, happy:3} }
+        ]
+      },
+      {
+        week: 4,
+        missions: [
+          { id:"w4_save500", name:"Cierre fuerte", desc:"Aumenta tu ahorro en +$500 esta semana.", check:s=>(s.savings - s.weekly.startSavingsThisWeek)>=500, reward:{edu:14, happy:2} },
+          { id:"w4_needs6", name:"Estabilidad", desc:"Paga necesidades 6 días.", check:s=>s.weekly.needsPaidThisWeek>=6, reward:{edu:10, happy:2} },
+          { id:"w4_goalClose", name:"Cerca de la meta", desc:"Llega al 90% de tu meta de ahorro.", check:s=>s.goal>0 && (s.savings/s.goal)>=0.9, reward:{edu:16, happy:2} }
+        ]
+      }
+    ];
+
+    // Logros
+    const ACHIEVEMENTS = [
+      { id:"a_firstDeposit", name:"Primer Depósito", desc:"Deposita al ahorro por primera vez.", check:s=>s.totalDeposits>=1 },
+      { id:"a_emergency500", name:"Fondo de Emergencia", desc:"Alcanza $500 en ahorro.", check:s=>s.savings>=500 },
+      { id:"a_emergency1000", name:"Respaldo Sólido", desc:"Alcanza $1000 en ahorro.", check:s=>s.savings>=1000 },
+      { id:"a_noWithdraw7", name:"Disciplina", desc:"7 días seguidos sin retirar del ahorro.", check:s=>s.streakNoWithdraw>=7 },
+      { id:"a_goal", name:"Meta alcanzada", desc:"Alcanza tu meta de ahorro.", check:s=>s.goal>0 && s.savings>=s.goal },
+      { id:"a_insured", name:"Protegida/o", desc:"Compra el Seguro básico.", check:s=>!!s.owned?.insurance },
+      { id:"a_course", name:"Invertí en mí", desc:"Compra el Curso de Habilidad.", check:s=>!!s.owned?.skill_course },
+      { id:"a_lowWantsEnd", name:"Compras inteligentes", desc:"Al final, gustos ≤ 30% del gasto total.", check:s=>(s.ended || s.day>MAX_DAYS) && computeWantsShare(s)<=0.30 }
+    ];
+
+    // Estado
+    const DEFAULT_STATE = () => ({
+      day: 1,
+      cash: 600,
+      savings: 0,
+      goal: 2500,
+      happiness: 10,
+      stress: 5,
+      education: 0,
+      spentOnNeeds: 0,
+      spentOnWants: 0,
+      jobIncomeBase: 300,
+      workedToday: false,
+      ended: false,
+
+      perks: { budgetApp:false, skillCourse:false, insurance:false },
+      incomeMultiplier: 1.0,
+      impulseSpendMultiplier: 1.0,
+      riskCostMultiplier: 1.0,
+      owned: {},
+         // Extras
+      history: { days: [], cash: [], savings: [] },
+
+      weekly: {
+        weekNumber: 1,
+        depositsThisWeek: 0,
+        needsPaidThisWeek: 0,
+        workedThisWeek: 0,
+        withdrewThisWeek: 0,
+        wantsSpentThisWeek: 0,
+        startSavingsThisWeek: 0,
+        startCashThisWeek: 0,
+        completed: {}
+      },
+
+      achUnlocked: {},
+      streakNoWithdraw: 0,
+      withdrewToday: false,
+      totalDeposits: 0
+    });
+
+    let state = load() ?? DEFAULT_STATE();
+
+    // Utils
+    function money(n){
+      return new Intl.NumberFormat("es-MX", { style:"currency", currency:"MXN", maximumFractionDigits:0 }).format(n);
+    }
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+    function rnd(min, max){ return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function chance(pct){ return Math.random() < (pct / 100); }
+
+    // Log
+    function addLog(html){
+      const logEl = $("#log");
+      const entry = document.createElement("div");
+      entry.innerHTML = html;
+      logEl.appendChild(entry);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+    function logGood(msg){ addLog(`✅ <span class="good"><b>${msg}</b></span>`); }
+    function logBad(msg){ addLog(`⛔ <span class="bad"><b>${msg}</b></span>`); }
+    function logWarn(msg){ addLog(`⚠️ <span class="warn"><b>${msg}</b></span>`); }
+    function logInfo(msg){ addLog(`ℹ️ ${msg}`); }
+
+    // Semana actual (según día)
+    function getWeekForDay(day){
+      if (day <= 7) return 1;
+      if (day <= 14) return 2;
+      if (day <= 21) return 3;
+      if (day <= 28) return 4;
+      return 5; // cierre (29-30)
+    }
+  function computeWantsShare(s){
+      const total = (s.spentOnNeeds + s.spentOnWants);
+      return total > 0 ? (s.spentOnWants / total) : 0;
+    }
+
+    // Pecunia (diálogo)
+    function updatePecunia(){
+      const el = $("#pecuniaSpeech");
+      if (!el) return;
+
+      const daysLeft = Math.max(0, MAX_DAYS - state.day + 1);
+      const pctGoal = state.goal > 0 ? (state.savings/state.goal) : 0;
+      let msg = "¡Hola! Soy <b>Pecunia</b>. Tip: <b>ahorra primero</b> y luego decide en qué gastar.";
+
+      if (state.cash < 120) msg = "Tu efectivo está bajito 😬 Prioriza <b>necesidades</b> y evita compras impulsivas.";
+      if (state.stress > 70) msg = "Tu estrés está alto. Paga necesidades y mete aunque sea un <b>depósito pequeño</b> al ahorro.";
+      if (pctGoal >= 0.90 && pctGoal < 1) msg = "¡Estás muy cerca de la meta! Un par de depósitos más y lo logras. 🚀";
+      if (pctGoal >= 1) msg = "¡Meta alcanzada! 🎉 Ahora el reto es <b>mantener el hábito</b> y no gastarlo todo.";
+      if (daysLeft <= 3 && pctGoal < 0.90) msg = `Quedan ${daysLeft} días. Entra en “modo cierre”: trabaja + deposita + solo necesidades.`;
+
+      el.innerHTML = msg;
+    }
+
+    // Misiones: reset al cambiar de semana (1..4)
+    function startWeek(weekNum){
+      state.weekly.weekNumber = weekNum;
+      state.weekly.depositsThisWeek = 0;
+      state.weekly.needsPaidThisWeek = 0;
+      state.weekly.workedThisWeek = 0;
+      state.weekly.withdrewThisWeek = 0;
+      state.weekly.wantsSpentThisWeek = 0;
+      state.weekly.startSavingsThisWeek = state.savings;
+      state.weekly.startCashThisWeek = state.cash;
+      state.weekly.completed = {};
+      if (weekNum <= 4) logInfo(`<b>Semana ${weekNum}</b> iniciada: nuevas misiones disponibles.`);
+    }
+
+    function applyReward(reward){
+      if (!reward) return;
+      if (reward.edu) state.education += reward.edu;
+      if (reward.happy) state.happiness = clamp(state.happiness + reward.happy, 0, 100);
+    }
+
+    function missionsCompletedCount(){
+      let c = 0;
+      // cuenta histórico: como solo guardamos completadas por semana actual,
+      // las contamos por "log" final mejor con educación; pero para el final:
+      // guardaremos acumulado en state.totalMissionsCompleted
+      return state.totalMissionsCompleted || 0;
+    }
+function ensureTotals(){
+      if (typeof state.totalMissionsCompleted !== "number") state.totalMissionsCompleted = 0;
+    }
+
+    function checkMissions(){
+      ensureTotals();
+
+      const w = getWeekForDay(state.day);
+      const label = $("#weekLabel");
+      if (label) label.textContent = (w<=4) ? `Semana ${w}` : "Cierre (Días 29–30)";
+
+      const container = $("#missions");
+      if (!container) return;
+
+      if (w === 5){
+        container.innerHTML = `
+          <div class="mission">
+            <div class="top">
+              <div class="name">Modo cierre</div>
+              <span class="tag-mini todo">Recomendación</span>
+            </div>
+            <p class="desc">Quedan pocos días: trabaja, deposita y evita gustos para cerrar fuerte.</p>
+          </div>`;
+        return;
+      }
+
+      const weekPack = WEEK_MISSIONS.find(x => x.week === w);
+      const missions = weekPack?.missions || [];
+
+      missions.forEach(m => {
+        const already = !!state.weekly.completed[m.id];
+        const done = m.check(state);
+        if (done && !already){
+          state.weekly.completed[m.id] = true;
+          state.totalMissionsCompleted += 1;
+          applyReward(m.reward);
+          logGood(`Misión completada: <b>${m.name}</b> (+${m.reward.edu} edu, +${m.reward.happy} felicidad)`);
+        }
+      });
+
+      container.innerHTML = "";
+      missions.forEach(m => {
+        const done = !!state.weekly.completed[m.id];
+        const div = document.createElement("div");
+        div.className = "mission";
+        div.innerHTML = `
+          <div class="top">
+            <div class="name">${m.name}</div>
+            <span class="tag-mini ${done ? "ok" : "todo"}">${done ? "Completada" : "Pendiente"}</span>
+          </div>
+          <p class="desc">${m.desc}</p>
+          <p class="desc"><b>Recompensa:</b> +${m.reward.edu} edu, +${m.reward.happy} felicidad</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+  // Logros
+    function checkAchievements(){
+      const container = $("#achievements");
+      if (!container) return;
+
+      ACHIEVEMENTS.forEach(a => {
+        if (state.achUnlocked[a.id]) return;
+        let ok = false;
+        try { ok = a.check(state); } catch(e){ ok = false; }
+        if (ok){
+          state.achUnlocked[a.id] = true;
+          state.education += 2; // mini premio
+          logGood(`🏅 Logro desbloqueado: <b>${a.name}</b> (+2 edu)`);
+        }
+      });
+
+      container.innerHTML = "";
+      ACHIEVEMENTS.forEach(a => {
+        const ok = !!state.achUnlocked[a.id];
+        const div = document.createElement("div");
+        div.className = "ach";
+        div.innerHTML = `
+          <div class="top">
+            <div class="name">${a.name}</div>
+            <span class="tag-mini ${ok ? "ok" : "lock"}">${ok ? "Desbloqueado" : "Bloqueado"}</span>
+          </div>
+          <p class="desc">${a.desc}</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function achievementsCount(){
+      return Object.values(state.achUnlocked || {}).filter(Boolean).length;
+    }
+
+    // Historial + Gráfica
+    function recordHistory(){
+      const d = state.day;
+      const idx = state.history.days.indexOf(d);
+      if (idx === -1){
+        state.history.days.push(d);
+        state.history.cash.push(state.cash);
+        state.history.savings.push(state.savings);
+      } else {
+        state.history.cash[idx] = state.cash;
+        state.history.savings[idx] = state.savings;
+      }
+    }
+function drawChart(){
+      const canvas = $("#chart");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0,0,W,H);
+
+      const days = state.history.days;
+      const cash = state.history.cash;
+      const sav  = state.history.savings;
+
+      if (!days.length){
+        ctx.fillStyle = "rgba(255,255,255,.6)";
+        ctx.font = "14px system-ui";
+        ctx.fillText("Aún no hay datos. Realiza acciones para ver la gráfica.", 14, 30);
+        return;
+      }
+
+      const maxVal = Math.max(...cash, ...sav, 1);
+      const pad = 28;
+      const x0 = pad, y0 = H - pad;
+      const x1 = W - pad, y1 = pad;
+
+      // Grid
+      ctx.strokeStyle = "rgba(255,255,255,.10)";
+      ctx.lineWidth = 1;
+      for (let i=0;i<=4;i++){
+        const y = y0 - (i*(y0-y1)/4);
+        ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke();
+
+        // labels
+        ctx.fillStyle = "rgba(255,255,255,.45)";
+        ctx.font = "12px system-ui";
+        const val = Math.round((i/4)*maxVal);
+        ctx.fillText(money(val), 6, y+4);
+      }
+
+      // Ejes
+      ctx.fillStyle = "rgba(255,255,255,.55)";
+      ctx.font = "12px system-ui";
+      ctx.fillText("Día", x1-18, y0+18);
+      ctx.fillText("MXN", x0-2, y1-8);
+        function plotLine(values, stroke){
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i=0;i<days.length;i++){
+          const t = (days.length===1) ? 0 : (i/(days.length-1));
+          const x = x0 + t*(x1-x0);
+          const y = y0 - (values[i]/maxVal)*(y0-y1);
+          if (i===0) ctx.moveTo(x,y);
+          else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+
+        // points
+        ctx.fillStyle = stroke;
+        for (let i=0;i<days.length;i++){
+          const t = (days.length===1) ? 0 : (i/(days.length-1));
+          const x = x0 + t*(x1-x0);
+          const y = y0 - (values[i]/maxVal)*(y0-y1);
+          ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2); ctx.fill();
+        }
+      }
+
+      plotLine(sav,  "rgba(40,209,124,.95)");
+      plotLine(cash, "rgba(255,209,102,.95)");
+    }
+
+    // Render
+    function renderStats(){
+      const stats = [
+        { label:"Día", value: `#${state.day} / ${MAX_DAYS}`, tone:"" },
+        { label:"Efectivo", value: money(state.cash), tone: state.cash >= 120 ? "good": (state.cash >= 0 ? "warn":"bad") },
+        { label:"Ahorro", value: money(state.savings), tone:"good" },
+        { label:"Meta", value: money(state.goal), tone:"" },
+        { label:"Felicidad", value: `${clamp(state.happiness,0,100)}/100`, tone: state.happiness >= 50 ? "good" : (state.happiness >= 25 ? "warn" : "bad") },
+        { label:"Estrés", value: `${clamp(state.stress,0,100)}/100`, tone: state.stress <= 25 ? "good" : (state.stress <= 60 ? "warn" : "bad") },
+        { label:"Educación", value: `${state.education} pts`, tone:"" },
+        { label:"Gastos (necesidades)", value: money(state.spentOnNeeds), tone:"warn" },
+        { label:"Gastos (gustos)", value: money(state.spentOnWants), tone:"bad" }
+      ];
+
+      const wrap = $("#stats");
+      wrap.innerHTML = "";
+      stats.forEach(s => {
+        const div = document.createElement("div");
+        div.className = "stat";
+        div.innerHTML = `<div class="label">${s.label}</div>
+                         <div class="value ${s.tone}">${s.value}</div>`;
+        wrap.appendChild(div);
+      });
+   $("#goalInput").value = state.goal;
+
+      const progress = state.goal > 0 ? (state.savings / state.goal) * 100 : 0;
+      $("#goalBar").style.width = `${clamp(progress, 0, 100)}%`;
+      $("#goalText").textContent =
+        state.savings >= state.goal
+          ? `¡Meta alcanzada! Ahorro: ${money(state.savings)} 🎉`
+          : `Progreso: ${money(state.savings)} / ${money(state.goal)} (${Math.floor(clamp(progress,0,100))}%)`;
+
+      const w = getWeekForDay(state.day);
+      const tip = EDUCATION_TIPS[state.day % EDUCATION_TIPS.length];
+
+      let hint = "Ahorra primero y controla los gustos.";
+      if (state.cash < 120) hint = "Tu efectivo está bajo. Prioriza necesidades y evita compras impulsivas.";
+      if (state.stress > 70) hint = "Tu estrés es alto. Paga necesidades y evita gastos por impulso.";
+      if (w === 5) hint = "Modo cierre: quedan pocos días. Haz depósitos pequeños constantes.";
+
+      $("#coachHint").innerHTML =
+        `<b>Coach:</b> ${hint}<br><span class="small">Tip: ${tip}</span>`;
+    }
+
+    function renderStore(){
+      const store = $("#store");
+      store.innerHTML = "";
+
+      STORE_ITEMS.forEach(item => {
+        const owned = !!state.owned[item.id];
+        const canAfford = state.cash >= item.price;
+
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <div class="left">
+            <div>
+              <div class="row" style="margin-bottom:6px">
+                <span class="badge ${item.tagClass}">${item.tag}</span>
+                ${owned ? `<span class="badge good">Comprado</span>` : ""}
+              </div>
+              <h3>${item.name} <span class="price">${money(item.price)}</span></h3>
+              <p>${item.desc}</p>
+            </div>
+          </div>
+          <div>
+            <button ${owned ? "disabled" : ""} data-buy="${item.id}">
+              ${owned ? "✅ Listo" : (canAfford ? "Comprar" : "Sin $")}
+            </button>
+          </div>
+        `;
+        store.appendChild(div);
+      });
+store.querySelectorAll("button[data-buy]").forEach(btn => {
+        btn.addEventListener("click", () => buy(btn.dataset.buy));
+      });
+    }
+
+    function renderAll(){
+      renderStats();
+      renderStore();
+
+      // Bloqueos si terminó
+      const ended = state.ended || state.day > MAX_DAYS;
+      ["btnNextDay","btnWork","btnDeposit","btnWithdraw","btnNeeds","btnSetGoal"].forEach(id=>{
+        const el = document.getElementById(id);
+        if (el) el.disabled = ended;
+      });
+      document.querySelectorAll("#store button[data-buy]").forEach(b=>{
+        if (!b.disabled) b.disabled = ended;
+      });
+
+      // Extras
+      recordHistory();
+      drawChart();
+      checkMissions();
+      checkAchievements();
+      updatePecunia();
+    }
+
+    // Acciones
+    function setGoal(){
+      const g = Number($("#goalInput").value);
+      if (!Number.isFinite(g) || g < 0) return;
+      state.goal = Math.floor(g);
+      state.education += 1;
+      logInfo(`Meta actualizada a <b>${money(state.goal)}</b>. (Educación +1)`);
+      save(); renderAll();
+    }
+
+    function work(){
+      if (state.ended) return;
+      if (state.workedToday){
+        logWarn("Ya trabajaste hoy. Avanza el día para volver a trabajar.");
+        return;
+      }
+      const base = Number($("#jobSelect").value);
+      state.jobIncomeBase = base;
+
+      const variation = rnd(-20, 35);
+      const income = Math.max(0, Math.floor((base + variation) * state.incomeMultiplier));
+
+      state.cash += income;
+      state.workedToday = true;
+      state.weekly.workedThisWeek += 1;
+      state.education += 2;
+      state.happiness = clamp(state.happiness + 1, 0, 100);
+
+      logGood(`Trabajaste y ganaste <b>${money(income)}</b>. (Educación +2)`);
+      save(); renderAll();
+    }
+
+    function deposit(){
+      if (state.ended) return;
+      const amt = Number($("#amountMove").value);
+      if (!Number.isFinite(amt) || amt <= 0){ logWarn("Escribe un monto válido para depositar."); return; }
+      if (state.cash < amt){ logBad("No tienes suficiente efectivo para depositar esa cantidad."); return; }
+
+      state.cash -= amt;
+      state.savings += amt;
+
+      state.weekly.depositsThisWeek += 1;
+      state.totalDeposits += 1;
+
+      state.education += 3;
+      logGood(`Depositaste <b>${money(amt)}</b> a tu ahorro. (Educación +3)`);
+      save(); renderAll();
+    }
+
+    function withdraw(){
+      if (state.ended) return;
+      const amt = Number($("#amountMove").value);
+      if (!Number.isFinite(amt) || amt <= 0){ logWarn("Escribe un monto válido para retirar."); return; }
+      if (state.savings < amt){ logBad("No tienes suficiente ahorro para retirar esa cantidad."); return; }
+
+      state.savings -= amt;
+      state.cash += amt;
+
+      state.weekly.withdrewThisWeek += 1;
+      state.withdrewToday = true;
+      state.streakNoWithdraw = 0;
+
+      state.education = Math.max(0, state.education - 1);
+      logWarn(`Retiraste <b>${money(amt)}</b> de tu ahorro. (Educación -1)`);
+      save(); renderAll();
+    }
+
+    function payNeeds(){
+      if (state.ended) return;
+
+      const base = rnd(80, 140);
+      const stressFactor = 1 + (state.stress / 200);
+      const cost = Math.floor(base * stressFactor);
+if (state.cash < cost){
+        state.stress = clamp(state.stress + 12, 0, 100);
+        state.happiness = clamp(state.happiness - 7, 0, 100);
+        logBad(`No pudiste pagar necesidades (${money(cost)}). Estrés +12, felicidad -7.`);
+      } else {
+        state.cash -= cost;
+        state.spentOnNeeds += cost;
+
+        state.weekly.needsPaidThisWeek += 1;
+
+        state.stress = clamp(state.stress - 8, 0, 100);
+        state.happiness = clamp(state.happiness + 2, 0, 100);
+        state.education += 2;
+
+        logGood(`Pagaste necesidades: <b>${money(cost)}</b>. Estrés -8, educación +2.`);
+      }
+      save(); renderAll();
+    }
+
+    function buy(id){
+      if (state.ended) return;
+      const item = STORE_ITEMS.find(x => x.id === id);
+      if (!item) return;
+
+      if (state.owned[id]){ logInfo("Ya tienes ese item."); return; }
+      if (state.cash < item.price){ logBad("No tienes suficiente efectivo para comprar eso."); return; }
+
+      state.cash -= item.price;
+      state.owned[id] = true;
+
+      item.effect(state);
+
+      // Si es gusto y no hay app, aumenta un poquito el impulso
+      if (item.tag === "Gusto" && !state.perks.budgetApp){
+        state.impulseSpendMultiplier *= 1.03;
+      }
+
+      save(); renderAll();
+    }
+
+    // Mecánica por día
+    function nextDay(){
+      if (state.ended) return;
+
+      // Si estamos después del 30, cerrar
+      if (state.day > MAX_DAYS){
+        endGame();
+        return;
+      }
+ // Cerrar “día”: streak (si NO retiró hoy, suma racha)
+      if (!state.withdrewToday) state.streakNoWithdraw += 1;
+      else state.streakNoWithdraw = 0;
+
+      // Reset flag retiro del día
+      state.withdrewToday = false;
+
+      // Interés (para demo visible) 0.6% diario
+      const interestRate = 0.006;
+      const interest = Math.floor(state.savings * interestRate);
+      if (interest > 0){
+        state.savings += interest;
+        logInfo(`Tu ahorro generó interés: <b>${money(interest)}</b> (+0.6% demo).`);
+      }
+
+      // Eventos
+      randomEvent();
+      maybeImpulseSpend();
+
+      // Avanza el día
+      const prevWeek = getWeekForDay(state.day);
+      state.day += 1;
+
+      // Inicia semana si cambia (solo semanas 1..4)
+      const newWeek = getWeekForDay(state.day);
+      if (newWeek !== prevWeek && newWeek <= 4){
+        startWeek(newWeek);
+      }
+
+      // Reset trabajo del día
+      state.workedToday = false;
+
+      // Ajuste suave
+      state.stress = clamp(state.stress + 1, 0, 100);
+      state.happiness = clamp(state.happiness - 1, 0, 100);
+
+      // Mensaje del día
+      if (state.day <= MAX_DAYS){
+        logInfo(`<b>Comienza el día ${state.day}</b>. Decide: trabajar, ahorrar, cubrir necesidades y comprar inteligentemente.`);
+      }
+
+      save(); renderAll();
+
+      // Si acabamos de pasar el 30, terminar
+      if (state.day > MAX_DAYS) endGame();
+    }
+   // Eventos aleatorios
+    function randomEvent(){
+      let p = 35;
+      if (state.stress > 70) p = 50;
+      if (!chance(p)) return;
+
+      const goodEvents = [
+        () => {
+          const bonus = rnd(60, 180);
+          state.cash += bonus;
+          state.education += 2;
+          logGood(`¡Bono sorpresa! Recibiste <b>${money(bonus)}</b>. (Educación +2)`);
+        },
+        () => {
+          const discount = rnd(10, 30);
+          state.education += 2;
+          logGood(`Comparaste precios y aprendiste del descuento del ${discount}%. (Educación +2)`);
+        }
+      ];
+
+      const badEvents = [
+        () => {
+          const base = rnd(120, 320);
+          const cost = Math.floor(base * state.riskCostMultiplier);
+
+          if (state.cash >= cost){
+            state.cash -= cost;
+            state.stress = clamp(state.stress + 6, 0, 100);
+            logBad(`Emergencia: pagaste <b>${money(cost)}</b>. Estrés +6.`);
+          } else if (state.savings >= cost){
+            state.savings -= cost;
+            state.stress = clamp(state.stress + 4, 0, 100);
+            state.education += 2;
+            logWarn(`Emergencia: tu ahorro te salvó. Pagaste <b>${money(cost)}</b> desde el banco. (Educación +2)`);
+          } else {
+            state.stress = clamp(state.stress + 14, 0, 100);
+            state.happiness = clamp(state.happiness - 10, 0, 100);
+            state.education = Math.max(0, state.education - 3);
+            logBad("Emergencia fuerte y no tenías fondo. Estrés +14, felicidad -10, educación -3.");
+          }
+        },
+        () => {
+          // oferta limitada (gusto)
+          const price = rnd(140, 260);
+          const willBuy = chance(30 * state.impulseSpendMultiplier);
+          if (willBuy && state.cash >= price){
+            state.cash -= price;
+            state.spentOnWants += price;
+            state.weekly.wantsSpentThisWeek += price;
+            state.happiness = clamp(state.happiness + 2, 0, 100);
+            state.education = Math.max(0, state.education - 2);
+            logWarn(`Oferta limitada: gastaste <b>${money(price)}</b> por impulso. (Educación -2)`);
+          } else {
+            state.education += 3;
+            logGood("Resististe una compra impulsiva. (Educación +3)");
+          }
+        }
+      ];
+const biasToBad = clamp((state.stress - state.education) / 2, -30, 30);
+      const roll = rnd(1, 100) + biasToBad;
+
+      if (roll >= 55) badEventsrnd(0, badEvents.length - 1);
+      else goodEventsrnd(0, goodEvents.length - 1);
+    }
+
+    function maybeImpulseSpend(){
+      const baseChance = 12;
+      const extra = state.stress > 60 ? 8 : 0;
+      const p = (baseChance + extra) * state.impulseSpendMultiplier;
+
+      if (!chance(p)) return;
+
+      const cost = rnd(40, 120);
+      if (state.cash >= cost){
+        state.cash -= cost;
+        state.spentOnWants += cost;
+        state.weekly.wantsSpentThisWeek += cost;
+        state.happiness = clamp(state.happiness + 1, 0, 100);
+        state.education = Math.max(0, state.education - 1);
+        logWarn(`Antojo del día: gastaste <b>${money(cost)}</b>. (Educación -1)`);
+      } else {
+        logInfo("Tuviste un antojo, pero tu efectivo es bajo. Evitarlo te ayuda.");
+        state.education += 1;
+      }
+    }
+
+    // Final / calificación
+    function computeGrade(){
+      const goalReached = state.goal > 0 && state.savings >= state.goal;
+      const savingsRatio = state.goal > 0 ? clamp(state.savings / state.goal, 0, 2) : 0;
+      const wantsShare = computeWantsShare(state);
+      const ach = achievementsCount();
+      const missions = missionsCompletedCount();
+
+      let score = 0;
+      score += 45 * savingsRatio;                      // hasta 90 si duplica meta
+      score += clamp(state.education, 0, 30);          // hasta 30
+      score += clamp(20 - (wantsShare * 40), 0, 20);   // penaliza gustos
+      score += clamp(10 - (state.stress / 10), 0, 10); // estrés
+      score += clamp(missions * 2, 0, 10);             // misiones (máx +10)
+      score += clamp(ach, 0, 10);                      // logros (máx +10)
+
+      score = Math.round(clamp(score, 0, 100));
+
+      let letter = "D";
+      if (score >= 90) letter = "A";
+      else if (score >= 75) letter = "B";
+      else if (score >= 60) letter = "C";
+return { score, letter, goalReached, wantsShare, ach, missions };
+    }
+
+    function endGame(){
+      if (state.ended) return;
+      state.ended = true;
+
+      // check final achievements that depend on end
+      checkAchievements();
+
+      const g = computeGrade();
+      const wantsPct = Math.round(g.wantsShare * 100);
+
+      $("#endBadge").textContent = g.goalReached ? "✅ Meta alcanzada" : "⏳ Meta NO alcanzada";
+      $("#endSavings").textContent = money(state.savings);
+      $("#endCash").textContent = money(state.cash);
+      $("#endNeeds").textContent = money(state.spentOnNeeds);
+      $("#endWants").textContent = money(state.spentOnWants);
+      $("#endMissions").textContent = `${g.missions}`;
+      $("#endAch").textContent = `${g.ach}`;
+      $("#endEdu").textContent = `${state.education} pts`;
+      $("#endGrade").textContent = `${g.letter} (${g.score}/100)`;
+
+      const msg = g.goalReached
+        ? "¡Excelente! En 30 días alcanzaste tu meta. Demostraste constancia y control de gastos."
+        : "Terminó el reto de 30 días. No llegaste a la meta, pero tus datos te dicen qué ajustar para mejorar.";
+
+      $("#endSummary").textContent = msg;
+
+      let coach = `<b>Pecunia dice:</b> `;
+      if (g.goalReached) coach += `Mantén el hábito: automatiza el ahorro y protege tu fondo de emergencia.`;
+      else coach += `Intenta “pagarte a ti primero”: deposita al ahorro justo después de trabajar.`;
+
+      coach += `<br><span class="small">Dato: destinaste ~${wantsPct}% de tus gastos a gustos. `;
+      coach += (wantsPct > 35)
+        ? `Te conviene poner un límite semanal a gustos.</span>`
+        : `Buen control de gustos; sigue así.</span>`;
+
+      $("#endCoach").innerHTML = coach;
+
+      const modal = $("#endModal");
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden","false");
+
+      logGood("🏁 Se completaron los 30 días. Revisa tu resumen final.");
+      save(); renderAll();
+    }
+// Guardado
+    function save(){
+      localStorage.setItem("amatomi_full_30d_v1", JSON.stringify(state));
+    }
+    function load(){
+      try{
+        const raw = localStorage.getItem("amatomi_full_30d_v1");
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        const d = DEFAULT_STATE();
+
+        // Mezcla + migración
+        const merged = {
+          ...d,
+          ...data,
+          perks: { ...d.perks, ...(data.perks || {}) },
+          owned: { ...(data.owned || {}) },
+          history: data.history || d.history,
+          weekly: { ...d.weekly, ...(data.weekly || {}) },
+          achUnlocked: { ...(data.achUnlocked || {}) }
+        };
+
+        // Asegurar campos nuevos
+        if (typeof merged.totalMissionsCompleted !== "number") merged.totalMissionsCompleted = 0;
+        if (typeof merged.totalDeposits !== "number") merged.totalDeposits = merged.totalDeposits || 0;
+        if (typeof merged.streakNoWithdraw !== "number") merged.streakNoWithdraw = 0;
+        if (typeof merged.withdrewToday !== "boolean") merged.withdrewToday = false;
+
+        return merged;
+      }catch(e){
+        return null;
+      }
+    }
+
+    function reset(){
+      state = DEFAULT_STATE();
+      localStorage.removeItem("amatomi_full_30d_v1");
+      $("#log").innerHTML = "";
+      $("#endModal").classList.remove("show");
+      $("#endModal").setAttribute("aria-hidden","true");
+
+      // iniciar semana correctamente
+      const w = getWeekForDay(state.day);
+      startWeek(w);
+      recordHistory();
+
+      logInfo(`Juego reiniciado. Reto: <b>${MAX_DAYS} días</b>.`);
+      save(); renderAll();
+    }
+    // UI events
+    $("#btnSetGoal").addEventListener("click", setGoal);
+    $("#btnWork").addEventListener("click", work);
+    $("#btnDeposit").addEventListener("click", deposit);
+    $("#btnWithdraw").addEventListener("click", withdraw);
+    $("#btnNeeds").addEventListener("click", payNeeds);
+    $("#btnNextDay").addEventListener("click", nextDay);
+    $("#btnSave").addEventListener("click", () => { save(); logInfo("Guardado ✅"); });
+    $("#btnReset").addEventListener("click", () => { if (confirm("¿Seguro? Se perderá el progreso.")) reset(); });
+
+    $("#btnCloseModal").addEventListener("click", ()=>{
+      $("#endModal").classList.remove("show");
+      $("#endModal").setAttribute("aria-hidden","true");
+    });
+    $("#btnRestartFromModal").addEventListener("click", ()=>{
+      if (confirm("¿Reiniciar el reto de 30 días?")) reset();
+    });
+
+    // Teclado
+    document.addEventListener("keydown", (e) => {
+      if (e.target && ["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName)) return;
+      if (e.key.toLowerCase() === "n") nextDay();
+      if (e.key.toLowerCase() === "w") work();
+      if (e.key.toLowerCase() === "s") deposit();
+    });
+
+    // Init
+    (function init(){
+      // Semana correcta al cargar
+      const w = getWeekForDay(state.day);
+      if (!state.weekly || typeof state.weekly.weekNumber !== "number"){
+        state.weekly = DEFAULT_STATE().weekly;
+      }
+      if (!state.weekly.startCashThisWeek && state.weekly.startCashThisWeek !== 0) state.weekly.startCashThisWeek = state.cash;
+      if (!state.weekly.startSavingsThisWeek && state.weekly.startSavingsThisWeek !== 0) state.weekly.startSavingsThisWeek = state.savings;
+
+      // Si se cargó con semana distinta, ajustar
+      if (state.weekly.weekNumber !== w && w <= 4){
+        startWeek(w);
+      } else {
+        state.weekly.weekNumber = w;
+        // set starts si están en cero y el usuario ya avanzó
+        if (state.weekly.startCashThisWeek === 0 && state.day > 1) state.weekly.startCashThisWeek = state.cash;
+        if (state.weekly.startSavingsThisWeek === 0 && state.day > 1) state.weekly.startSavingsThisWeek = state.savings;
+      }
+
+      // Primera bienvenida
+      logInfo(`Bienvenida/o a <b>AMATOMI</b>. Reto: <b>${MAX_DAYS} días</b>. Meta sugerida: ${money(state.goal)}.`);
+      logInfo("Ruta recomendada: Trabaja → Deposita → Paga necesidades → (si sobra) gustos.");
+   // historia inicial
+      recordHistory();
+      renderAll();
+
+      // Si ya estaba finalizado
+      if (state.ended || state.day > MAX_DAYS){
+        state.ended = true;
+        renderAll();
+        endGame();
+      }
+    })();
+  </script>
+</body>
+</html>
+  
+          
